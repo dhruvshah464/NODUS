@@ -1,0 +1,35 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://nodus.io/sitemap.xml
+
+# Allow all major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Block unnecessary crawling of assets
+User-agent: *
+Disallow: /js/
+Disallow: /css/
+Disallow: /assets/
+Allow: /css/platform.css
+Allow: /js/navigation-testing.js
+
+# Block testing and development files
+Disallow: /test/
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /*.json$
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1

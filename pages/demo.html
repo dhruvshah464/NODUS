@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Demo - NODUS | Experience Cloud VLSI Design</title>
+    
+    <!-- Performance Preloads -->
+    <link rel="preload" href="../css/styles.css" as="style">
+    <link rel="preload" href="../css/animations.css" as="style">
+    <link rel="preload" href="../css/3d-effects.css" as="style">
+    <link rel="preload" href="../js/core.js" as="script">
+    <link rel="preload" href="../js/modules/demo.js" as="script">
+    
+    <!-- Phase 2 AI Modules (loaded on demand) -->
+    <link rel="dns-prefetch" href="https://api-inference.huggingface.co">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/3d-effects.css">
+    <link rel="stylesheet" href="../css/pages/demo.css">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Experience NODUS's cloud VLSI platform with our interactive demo. Try HDL editing, synthesis, and verification in your browser.">
+    <meta name="keywords" content="VLSI demo, HDL editor, cloud synthesis, interactive FPGA design, semiconductor tools demo">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Interactive Demo - NODUS Cloud VLSI Platform">
+    <meta property="og:description" content="Try NODUS's powerful cloud-based VLSI design tools with our interactive browser demo.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="demo-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <div class="logo-circuit">
+                        <div class="circuit-path path-1"></div>
+                        <div class="circuit-path path-2"></div>
+                        <div class="circuit-node node-1"></div>
+                        <div class="circuit-node node-2"></div>
+                    </div>
+                    <span class="brand-text">NODUS</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="demo.html" class="nav-link active">Demo</a>
+                <a href="architecture.html" class="nav-link">Architecture</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="developers.html" class="nav-link">Developers</a>
+                <a href="about.html" class="nav-link">About</a>
+                <button class="nav-cta">Get Started</button>
+            </div>
+            
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Hero Section -->
+    <section class="demo-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Experience</span>
+                    <span class="title-line highlight-3d">Cloud VLSI Design</span>
+                    <span class="title-line">in Real-Time</span>
+                </h1>
+                <p class="hero-description">
+                    Try NODUS's powerful cloud platform with our interactive demo. 
+                    Design, synthesize, and verify digital circuits directly in your browser.
+                </p>
+                
+                <div class="demo-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="50000">0</div>
+                        <div class="stat-label">Lines of HDL</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="1200">0</div>
+                        <div class="stat-label">Projects Created</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="45">0</div>
+                        <div class="stat-label">FPGA Targets</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="demo-preview">
+                    <div class="preview-screen">
+                        <div class="screen-header">
+                            <div class="header-controls">
+                                <span class="control control-close"></span>
+                                <span class="control control-minimize"></span>
+                                <span class="control control-maximize"></span>
+                            </div>
+                            <div class="header-title">NODUS Cloud IDE</div>
+                        </div>
+                        
+                        <div class="screen-content">
+                            <div class="code-preview">
+                                <div class="code-line">
+                                    <span class="line-number">1</span>
+                                    <span class="code-text">
+                                        <span class="keyword">module</span> 
+                                        <span class="identifier">counter</span>
+                                        <span class="punctuation">(</span>
+                                    </span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="line-number">2</span>
+                                    <span class="code-text">
+                                        <span class="keyword">input</span> 
+                                        <span class="identifier">clk</span><span class="punctuation">,</span>
+                                        <span class="identifier">reset</span><span class="punctuation">,</span>
+                                    </span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="line-number">3</span>
+                                    <span class="code-text">
+                                        <span class="keyword">output</span> 
+                                        <span class="keyword">reg</span>
+                                        <span class="punctuation">[</span><span class="number">7</span><span class="punctuation">:</span><span class="number">0</span><span class="punctuation">]</span>
+                                        <span class="identifier">count</span>
+                                    </span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="line-number">4</span>
+                                    <span class="code-text">
+                                        <span class="punctuation">);</span>
+                                    </span>
+                                </div>
+                                <div class="typing-cursor"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Environment -->
+    <section class="demo-environment">
+        <div class="container-fluid">
+            <div class="demo-workspace">
+                <!-- Demo Tabs -->
+                <div class="demo-tabs">
+                    <button class="tab-button active" data-tab="editor">HDL Editor</button>
+                    <button class="tab-button" data-tab="synthesis">Synthesis</button>
+                    <button class="tab-button" data-tab="verification">Verification</button>
+                    <button class="tab-button" data-tab="visualization">3D Visualization</button>
+                </div>
+                
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- HDL Editor Tab -->
+                    <div class="tab-pane active" id="editor-tab">
+                        <div class="editor-layout">
+                            <div class="editor-sidebar">
+                                <div class="sidebar-section">
+                                    <h3 class="section-title">Project Explorer</h3>
+                                    <div class="file-tree">
+                                        <div class="file-item folder expanded">
+                                            <span class="file-icon">📁</span>
+                                            <span class="file-name">my_project</span>
+                                            <div class="file-children">
+                                                <div class="file-item file active">
+                                                    <span class="file-icon">📄</span>
+                                                    <span class="file-name">counter.v</span>
+                                                </div>
+                                                <div class="file-item file">
+                                                    <span class="file-icon">📄</span>
+                                                    <span class="file-name">testbench.v</span>
+                                                </div>
+                                                <div class="file-item file">
+                                                    <span class="file-icon">⚙️</span>
+                                                    <span class="file-name">constraints.xdc</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="sidebar-section">
+                                    <h3 class="section-title">Templates</h3>
+                                    <div class="template-list">
+                                        <div class="template-item" data-template="counter">
+                                            <span class="template-icon">🔢</span>
+                                            <span class="template-name">Counter</span>
+                                        </div>
+                                        <div class="template-item" data-template="alu">
+                                            <span class="template-icon">🧮</span>
+                                            <span class="template-name">ALU</span>
+                                        </div>
+                                        <div class="template-item" data-template="fsm">
+                                            <span class="template-icon">🔄</span>
+                                            <span class="template-name">State Machine</span>
+                                        </div>
+                                        <div class="template-item" data-template="memory">
+                                            <span class="template-icon">💾</span>
+                                            <span class="template-name">Memory</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="editor-main">
+                                <div class="editor-header">
+                                    <div class="file-tabs">
+                                        <div class="file-tab active">
+                                            <span class="tab-name">counter.v</span>
+                                            <button class="tab-close">×</button>
+                                        </div>
+                                    </div>
+                                    <div class="editor-actions">
+                                        <button class="action-btn" id="save-btn">💾 Save</button>
+                                        <button class="action-btn" id="format-btn">✨ Format</button>
+                                        <button class="action-btn primary" id="synthesize-btn">🚀 Synthesize</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- AI Design Section -->
+                                <div class="ai-design-section">
+                                    <div class="ai-input-group">
+                                        <label for="chip-description" class="ai-label">Describe Your Chip (AI-Powered Design)</label>
+                                        <textarea 
+                                            id="chip-description" 
+                                            class="ai-description-input" 
+                                            placeholder="e.g., Design a 32-bit adder with pipelining and overflow detection"
+                                            rows="3"
+                                        ></textarea>
+                                        <button class="ai-generate-btn" id="generate-chip-btn">
+                                            <span class="btn-icon">🤖</span>
+                                            <span class="btn-text">Generate Verilog</span>
+                                        </button>
+                                    </div>
+                                    <div class="ai-status" id="ai-status">Ready to generate your chip design</div>
+                                </div>
+                                
+                                <div class="code-editor" id="hdl-editor">
+                                    <div class="editor-content">
+                                        <div class="line-numbers" id="line-numbers">
+                                            <div class="line-number">1</div>
+                                            <div class="line-number">2</div>
+                                            <div class="line-number">3</div>
+                                            <div class="line-number">4</div>
+                                            <div class="line-number">5</div>
+                                            <div class="line-number">6</div>
+                                            <div class="line-number">7</div>
+                                            <div class="line-number">8</div>
+                                            <div class="line-number">9</div>
+                                            <div class="line-number">10</div>
+                                            <div class="line-number">11</div>
+                                            <div class="line-number">12</div>
+                                            <div class="line-number">13</div>
+                                            <div class="line-number">14</div>
+                                            <div class="line-number">15</div>
+                                        </div>
+                                        
+                                        <textarea class="code-input" id="code-input" spellcheck="false">module counter (
+    input clk,
+    input reset,
+    output reg [7:0] count
+);
+
+always @(posedge clk or posedge reset) begin
+    if (reset) begin
+        count <= 8'b0;
+    end else begin
+        count <= count + 1;
+    end
+end
+
+endmodule</textarea>
+                                        
+                                        <div class="syntax-highlight" id="syntax-highlight"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="editor-footer">
+                                    <div class="status-bar">
+                                        <span class="status-item">Line 1, Column 1</span>
+                                        <span class="status-item">Verilog</span>
+                                        <span class="status-item">UTF-8</span>
+                                        <span class="status-item status-success">✓ No Errors</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Synthesis Tab -->
+                    <div class="tab-pane" id="synthesis-tab">
+                        <div class="synthesis-layout">
+                            <div class="synthesis-controls">
+                                <div class="control-group">
+                                    <label for="fpga-target">FPGA Target:</label>
+                                    <select id="fpga-target" class="custom-select">
+                                        <option value="xilinx-artix7">Xilinx Artix-7</option>
+                                        <option value="xilinx-kintex7">Xilinx Kintex-7</option>
+                                        <option value="intel-cyclone5">Intel Cyclone V</option>
+                                        <option value="intel-arria10">Intel Arria 10</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label for="optimization">Optimization:</label>
+                                    <select id="optimization" class="custom-select">
+                                        <option value="balanced">Balanced</option>
+                                        <option value="speed">Speed</option>
+                                        <option value="area">Area</option>
+                                        <option value="power">Power</option>
+                                    </select>
+                                </div>
+                                
+                                <button class="synthesis-btn" id="run-synthesis">
+                                    <span class="btn-icon">⚡</span>
+                                    <span class="btn-text">Run Synthesis</span>
+                                </button>
+                            </div>
+                            
+                            <div class="synthesis-results">
+                                <div class="results-header">
+                                    <h3>Synthesis Results</h3>
+                                    <div class="synthesis-status">
+                                        <span class="status-indicator status-idle"></span>
+                                        <span class="status-text">Ready</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="results-content">
+                                    <div class="result-section">
+                                        <h4>Resource Utilization</h4>
+                                        <div class="resource-chart">
+                                            <div class="resource-item">
+                                                <span class="resource-label">LUTs</span>
+                                                <div class="resource-bar">
+                                                    <div class="resource-fill" style="width: 0%" data-target="12"></div>
+                                                </div>
+                                                <span class="resource-value">0 / 20,800</span>
+                                            </div>
+                                            
+                                            <div class="resource-item">
+                                                <span class="resource-label">Flip-Flops</span>
+                                                <div class="resource-bar">
+                                                    <div class="resource-fill" style="width: 0%" data-target="8"></div>
+                                                </div>
+                                                <span class="resource-value">0 / 41,600</span>
+                                            </div>
+                                            
+                                            <div class="resource-item">
+                                                <span class="resource-label">Block RAM</span>
+                                                <div class="resource-bar">
+                                                    <div class="resource-fill" style="width: 0%" data-target="0"></div>
+                                                </div>
+                                                <span class="resource-value">0 / 365</span>
+                                            </div>
+                                            
+                                            <div class="resource-item">
+                                                <span class="resource-label">DSP48</span>
+                                                <div class="resource-bar">
+                                                    <div class="resource-fill" style="width: 0%" data-target="0"></div>
+                                                </div>
+                                                <span class="resource-value">0 / 90</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-section">
+                                        <h4>Timing Analysis</h4>
+                                        <div class="timing-info">
+                                            <div class="timing-item">
+                                                <span class="timing-label">Max Frequency:</span>
+                                                <span class="timing-value">--</span>
+                                            </div>
+                                            <div class="timing-item">
+                                                <span class="timing-label">Setup Time:</span>
+                                                <span class="timing-value">--</span>
+                                            </div>
+                                            <div class="timing-item">
+                                                <span class="timing-label">Hold Time:</span>
+                                                <span class="timing-value">--</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Verification Tab -->
+                    <div class="tab-pane" id="verification-tab">
+                        <div class="verification-layout">
+                            <div class="verification-controls">
+                                <h3>Advanced Verification Pipeline</h3>
+                                
+                                <div class="verification-status">
+                                    <div class="verification-status-indicator status-idle"></div>
+                                    <span class="verification-status-text">Ready for verification</span>
+                                </div>
+                                
+                                <div class="test-options">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        Golden Reference Comparison
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        Property-Based Testing
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        Constraint Validation
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        Timing/Area/Power Analysis
+                                    </label>
+                                </div>
+                                
+                                <button class="verification-btn" id="run-verification">
+                                    <span class="btn-icon">🧪</span>
+                                    <span class="btn-text">Run Full Verification</span>
+                                </button>
+                                
+                                <div class="verification-info">
+                                    <p>
+                                        <strong>Section 2 Advanced Verification:</strong> Comprehensive verification pipeline with 
+                                        golden reference comparison, property testing, and constraint validation.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="verification-results">
+                                <div class="verification-results-panel">
+                                    <p class="placeholder">Run verification to see comprehensive results including trust score, 
+                                    golden comparison match, property test results, and constraint analysis.</p>
+                                </div>
+                                
+                                <div class="waveform-viewer" style="display: none;">
+                                    <div class="waveform-header">
+                                        <h4>Signal Waveforms</h4>
+                                        <div class="waveform-controls">
+                                            <button class="wave-btn">Zoom In</button>
+                                            <button class="wave-btn">Zoom Out</button>
+                                            <button class="wave-btn">Fit</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="waveform-content">
+                                        <div class="signal-list">
+                                            <div class="signal-item">clk</div>
+                                            <div class="signal-item">reset</div>
+                                            <div class="signal-item">count[7:0]</div>
+                                        </div>
+                                        
+                                        <div class="waveform-display">
+                                            <canvas id="waveform-canvas" width="800" height="200"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="test-results" style="display: none;">
+                                    <div class="results-summary">
+                                        <div class="summary-item">
+                                            <span class="summary-label">Tests Run:</span>
+                                            <span class="summary-value">0</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Passed:</span>
+                                            <span class="summary-value success">0</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Failed:</span>
+                                            <span class="summary-value error">0</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Coverage:</span>
+                                            <span class="summary-value">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Visualization Tab -->
+                    <div class="tab-pane" id="visualization-tab">
+                        <div class="visualization-layout">
+                            <div class="viz-controls">
+                                <h3>3D Circuit Visualization</h3>
+                                <div class="control-group">
+                                    <label>View Mode:</label>
+                                    <div class="radio-group">
+                                        <label class="radio-label">
+                                            <input type="radio" name="view-mode" value="schematic" checked>
+                                            <span class="radio-mark"></span>
+                                            Schematic
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="view-mode" value="layout">
+                                            <span class="radio-mark"></span>
+                                            Layout
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="view-mode" value="3d">
+                                            <span class="radio-mark"></span>
+                                            3D Model
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label for="zoom-slider">Zoom:</label>
+                                    <input type="range" id="zoom-slider" min="0.5" max="3" step="0.1" value="1">
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label>Layers:</label>
+                                    <div class="layer-toggles">
+                                        <label class="toggle-label">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-switch"></span>
+                                            Logic Gates
+                                        </label>
+                                        <label class="toggle-label">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-switch"></span>
+                                            Connections
+                                        </label>
+                                        <label class="toggle-label">
+                                            <input type="checkbox">
+                                            <span class="toggle-switch"></span>
+                                            Signal Flow
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="viz-display">
+                                <div id="circuit-3d" class="circuit-3d-container">
+                                    <div class="circuit-placeholder">
+                                        <div class="placeholder-icon">🔬</div>
+                                        <p>3D Circuit Visualization</p>
+                                        <p class="placeholder-subtitle">Run synthesis to generate 3D model</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Features -->
+    <section class="demo-features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What You Can Try</h2>
+                <p class="section-description">
+                    Explore the full power of cloud-based VLSI design
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="demo-feature">
+                    <div class="feature-icon">
+                        <div class="icon-bg">
+                            <svg viewBox="0 0 64 64" class="feature-svg">
+                                <defs>
+                                    <linearGradient id="editorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00f5ff"/>
+                                        <stop offset="100%" style="stop-color:#0099cc"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="8" y="12" width="48" height="40" rx="4" fill="none" stroke="url(#editorGradient)" stroke-width="2"/>
+                                <line x1="8" y1="20" x2="56" y2="20" stroke="url(#editorGradient)" stroke-width="2"/>
+                                <circle cx="14" cy="16" r="2" fill="url(#editorGradient)"/>
+                                <circle cx="20" cy="16" r="2" fill="url(#editorGradient)"/>
+                                <circle cx="26" cy="16" r="2" fill="url(#editorGradient)"/>
+                                <line x1="12" y1="28" x2="52" y2="28" stroke="url(#editorGradient)" stroke-width="1"/>
+                                <line x1="12" y1="34" x2="40" y2="34" stroke="url(#editorGradient)" stroke-width="1"/>
+                                <line x1="12" y1="40" x2="48" y2="40" stroke="url(#editorGradient)" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Smart HDL Editor</h3>
+                    <p class="feature-description">
+                        Write Verilog and VHDL with intelligent syntax highlighting, 
+                        autocomplete, and real-time error detection.
+                    </p>
+                </div>
+                
+                <div class="demo-feature">
+                    <div class="feature-icon">
+                        <div class="icon-bg">
+                            <svg viewBox="0 0 64 64" class="feature-svg">
+                                <defs>
+                                    <linearGradient id="synthGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ff6b35"/>
+                                        <stop offset="100%" style="stop-color:#f7931e"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="32" cy="32" r="20" fill="none" stroke="url(#synthGradient)" stroke-width="2"/>
+                                <path d="M20,32 L32,20 L44,32 L32,44 Z" fill="none" stroke="url(#synthGradient)" stroke-width="2"/>
+                                <circle cx="32" cy="32" r="6" fill="url(#synthGradient)"/>
+                                <path d="M12,32 L20,32 M44,32 L52,32 M32,12 L32,20 M32,44 L32,52" stroke="url(#synthGradient)" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Cloud Synthesis</h3>
+                    <p class="feature-description">
+                        Synthesize your designs on powerful cloud infrastructure 
+                        with support for multiple FPGA families.
+                    </p>
+                </div>
+                
+                <div class="demo-feature">
+                    <div class="feature-icon">
+                        <div class="icon-bg">
+                            <svg viewBox="0 0 64 64" class="feature-svg">
+                                <defs>
+                                    <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00ff88"/>
+                                        <stop offset="100%" style="stop-color:#00cc6a"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="8" y="20" width="48" height="24" rx="2" fill="none" stroke="url(#waveGradient)" stroke-width="2"/>
+                                <path d="M12,32 L16,24 L20,40 L24,16 L28,48 L32,28 L36,36 L40,20 L44,44 L48,32 L52,32" 
+                                      fill="none" stroke="url(#waveGradient)" stroke-width="2"/>
+                                <circle cx="12" cy="32" r="2" fill="url(#waveGradient)"/>
+                                <circle cx="52" cy="32" r="2" fill="url(#waveGradient)"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Waveform Viewer</h3>
+                    <p class="feature-description">
+                        Visualize signal behavior with our advanced waveform viewer 
+                        featuring zoom, measurement, and analysis tools.
+                    </p>
+                </div>
+                
+                <div class="demo-feature">
+                    <div class="feature-icon">
+                        <div class="icon-bg">
+                            <svg viewBox="0 0 64 64" class="feature-svg">
+                                <defs>
+                                    <linearGradient id="3dGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#8a2be2"/>
+                                        <stop offset="100%" style="stop-color:#4b0082"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M32,8 L52,20 L52,44 L32,56 L12,44 L12,20 Z" 
+                                      fill="none" stroke="url(#3dGradient)" stroke-width="2"/>
+                                <path d="M32,8 L32,32 M12,20 L32,32 M52,20 L32,32" 
+                                      stroke="url(#3dGradient)" stroke-width="2"/>
+                                <circle cx="32" cy="32" r="3" fill="url(#3dGradient)"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">3D Visualization</h3>
+                    <p class="feature-description">
+                        Explore your circuits in 3D with interactive models 
+                        showing logic structure and signal flow.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Started CTA -->
+    <section class="demo-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Build Your Own Designs?</h2>
+                <p class="cta-description">
+                    Start your free trial and experience the full power of cloud-based VLSI development.
+                </p>
+                
+                <div class="cta-actions">
+                    <button class="cta-primary" id="start-trial-btn">
+                        <span class="btn-text">Start Free Trial</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <button class="cta-secondary" id="contact-sales-btn">
+                        <span class="btn-text">Contact Sales</span>
+                        <span class="btn-icon">📞</span>
+                    </button>
+                </div>
+                
+                <div class="cta-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <span class="benefit-text">14-day free trial</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <span class="benefit-text">No credit card required</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <span class="benefit-text">Full platform access</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <div class="logo-circuit">
+                            <div class="circuit-path path-1"></div>
+                            <div class="circuit-path path-2"></div>
+                            <div class="circuit-node node-1"></div>
+                            <div class="circuit-node node-2"></div>
+                        </div>
+                        <span class="brand-text">NODUS</span>
+                    </div>
+                    <p class="footer-description">
+                        Empowering the next generation of semiconductor innovation through cloud-native VLSI design tools.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4 class="group-title">Platform</h4>
+                        <a href="features.html" class="footer-link">Features</a>
+                        <a href="demo.html" class="footer-link">Demo</a>
+                        <a href="pricing.html" class="footer-link">Pricing</a>
+                        <a href="architecture.html" class="footer-link">Architecture</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4 class="group-title">Developers</h4>
+                        <a href="developers.html" class="footer-link">Documentation</a>
+                        <a href="#" class="footer-link">API Reference</a>
+                        <a href="#" class="footer-link">SDKs</a>
+                        <a href="#" class="footer-link">Support</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4 class="group-title">Company</h4>
+                        <a href="about.html" class="footer-link">About</a>
+                        <a href="#" class="footer-link">Careers</a>
+                        <a href="#" class="footer-link">Press</a>
+                        <a href="#" class="footer-link">Contact</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4 class="group-title">Legal</h4>
+                        <a href="#" class="footer-link">Privacy</a>
+                        <a href="#" class="footer-link">Terms</a>
+                        <a href="#" class="footer-link">Security</a>
+                        <a href="#" class="footer-link">Compliance</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 NODUS. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/core.js"></script>
+    <script src="../js/modules/demo.js" defer></script>
+</body>
+</html>

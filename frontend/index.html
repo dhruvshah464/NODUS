@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NODUS – Self-Correcting AI Chip Design System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Syntax highlighting for code -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <div class="logo-symbol">⚡</div>
+                        <span class="logo-text">NODUS</span>
+                    </div>
+                    <span class="tagline">Self-Correcting AI Chip Design</span>
+                </div>
+                <div class="nav-links">
+                    <span class="nav-link">Architecture</span>
+                    <span class="nav-link">Docs</span>
+                    <span class="nav-link">Status: <span class="status-dot"></span> Live</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Grid Layout -->
+        <div class="layout">
+            <!-- Left Panel: Input + Control -->
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2>Design Your Chip</h2>
+                    <p>Describe your hardware. AI will generate, verify, and self-correct.</p>
+                </div>
+
+                <!-- Hero Input -->
+                <div class="input-section">
+                    <div class="input-wrapper">
+                        <textarea
+                            id="chipDescription"
+                            class="chip-input"
+                            placeholder="Describe your chip architecture...&#10;&#10;Examples:&#10;• 8-bit counter with reset and overflow detection&#10;• 32-bit pipelined adder with carry lookahead&#10;• 16-bit multiplier with accumulator&#10;• 4-bit comparator with cascading support"
+                            spellcheck="false"
+                        ></textarea>
+                        <div class="input-decorations">
+                            <div class="input-corner tl"></div>
+                            <div class="input-corner tr"></div>
+                            <div class="input-corner bl"></div>
+                            <div class="input-corner br"></div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="advanced-options">
+                        <div class="option-group">
+                            <label>Max Iterations:</label>
+                            <input type="number" id="maxIterations" min="1" max="10" value="3" class="option-input">
+                        </div>
+                        <div class="option-group">
+                            <label>Target Score:</label>
+                            <input type="number" id="targetScore" min="50" max="100" value="90" class="option-input">
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generateBtn" class="btn-primary">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Generate & Optimize</span>
+                        <span class="btn-glow"></span>
+                    </button>
+
+                    <!-- Demo Mode Button -->
+                    <button id="demoBtn" class="btn-demo">
+                        <span class="btn-icon">🎬</span>
+                        <span class="btn-text">Run Live Demo</span>
+                    </button>
+                </div>
+
+                <!-- Quick Examples -->
+                <div class="examples-section">
+                    <h3>Quick Examples</h3>
+                    <div class="examples-grid">
+                        <div class="example-card" data-example="8-bit counter with reset and overflow detection">
+                            <div class="example-name">Counter</div>
+                            <div class="example-desc">8-bit</div>
+                        </div>
+                        <div class="example-card" data-example="32-bit pipelined adder with carry lookahead">
+                            <div class="example-name">Adder</div>
+                            <div class="example-desc">32-bit</div>
+                        </div>
+                        <div class="example-card" data-example="16-bit multiplier with pipeline stages">
+                            <div class="example-name">Multiplier</div>
+                            <div class="example-desc">16-bit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Results -->
+            <div class="center-panel">
+                <!-- Pipeline Visualization -->
+                <div id="pipelineContainer" class="pipeline-section hidden">
+                    <div class="section-header">
+                        <h3>🔄 Processing Pipeline</h3>
+                        <span class="time-display" id="timeDisplay"></span>
+                    </div>
+                    <div id="pipeline" class="pipeline"></div>
+                </div>
+
+                <!-- Trust Score Dashboard -->
+                <div id="trustScoreContainer" class="trust-score-section hidden">
+                    <div class="section-header">
+                        <h3>📊 Verification Results</h3>
+                    </div>
+                    <div class="trust-score-display">
+                        <div class="score-circle">
+                            <div class="score-value" id="scoreValue">0</div>
+                            <div class="score-max">/100</div>
+                            <div class="score-rating" id="scoreRating">-</div>
+                        </div>
+                        <div class="score-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Syntax</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill syntax-fill" id="syntaxScore"></div>
+                                </div>
+                                <span class="metric-value" id="syntaxValue">-</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Logic</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill logic-fill" id="logicScore"></div>
+                                </div>
+                                <span class="metric-value" id="logicValue">-</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Constraints</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill constraints-fill" id="constraintsScore"></div>
+                                </div>
+                                <span class="metric-value" id="constraintsValue">-</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Coverage</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill coverage-fill" id="coverageScore"></div>
+                                </div>
+                                <span class="metric-value" id="coverageValue">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iteration Progress -->
+                <div id="iterationContainer" class="iteration-section hidden">
+                    <div class="section-header">
+                        <h3>📈 Iteration Progress</h3>
+                    </div>
+                    <div id="iterationList" class="iteration-list"></div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingContainer" class="loading-section hidden">
+                    <div class="loading-spinner">
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring" style="animation-delay: 0.1s"></div>
+                        <div class="spinner-ring" style="animation-delay: 0.2s"></div>
+                    </div>
+                    <div id="loadingStatus" class="loading-status">Generating initial RTL...</div>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorContainer" class="error-section hidden">
+                    <div class="error-icon">⚠️</div>
+                    <div class="error-title">Generation Failed</div>
+                    <div id="errorMessage" class="error-message"></div>
+                    <button id="retryBtn" class="btn-secondary">Retry</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Code + Logs -->
+            <div class="right-panel">
+                <!-- Code Viewer -->
+                <div id="codeViewerContainer" class="code-viewer-section hidden">
+                    <div class="section-header">
+                        <h3>📄 Generated RTL</h3>
+                        <div class="code-actions">
+                            <button id="copyCodeBtn" class="btn-icon-small" title="Copy code">📋</button>
+                            <button id="downloadCodeBtn" class="btn-icon-small" title="Download">⬇️</button>
+                        </div>
+                    </div>
+
+                    <div class="code-tabs">
+                        <button class="code-tab active" data-tab="final">Final Code</button>
+                        <button class="code-tab" data-tab="diff">Changes</button>
+                    </div>
+
+                    <div class="code-container">
+                        <pre id="codeBlock"><code id="codeContent" class="language-verilog"></code></pre>
+                    </div>
+                </div>
+
+                <!-- Auto-Fix Log -->
+                <div id="fixLogContainer" class="fix-log-section hidden">
+                    <div class="section-header">
+                        <h3>🔧 Auto-Fix Log</h3>
+                    </div>
+                    <div id="fixLog" class="fix-log"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <span>NODUS © 2026 – Powered by AI</span>
+                <span>Backend: <span class="status-indicator" id="backendStatus">Connecting...</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="apiClient.js"></script>
+    <script src="components/pipeline.js"></script>
+    <script src="components/trustScore.js"></script>
+    <script src="components/codeViewer.js"></script>
+    <script src="components/fixLog.js"></script>
+    <script src="demoSystem.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
